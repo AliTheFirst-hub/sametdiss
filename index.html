@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samet'in Rezilliği</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.5s ease;
+    }
+
+    .baslik {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff4757;
+      margin-bottom: 25px;
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(255, 71, 87, 0.3);
+    }
+
+    .audio-container {
+      margin: 25px 0;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+    .btn-rezillik {
+      display: inline-block;
+      width: 100%;
+      padding: 16px 24px;
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 75, 43, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-rezillik:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(255, 75, 43, 0.6);
+    }
+
+    /* Ekranı Kaplayan Fotoğraf Alanı */
+    .fullscreen-image-container {
+      display: none; /* Başlangıçta gizli */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000; /* Resmin arkasında kalan boşluklar için siyah arka plan */
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    .fullscreen-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* Fotoğrafın TAMAMINI kırpmadan/kesmeden sığdırır */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ana Kart (Giriş) -->
+  <div class="card" id="girisKarti">
+    <h1 class="baslik">Sametin rezilliğinden önce şu ses kaydını dinle</h1>
+
+    <div class="audio-container">
+      <audio id="ilkSes" controls>
+        <source src="ardamali.mp4" type="audio/mp4">
+        Tarayıcınız ses öğesini desteklemiyor.
+      </audio>
+    </div>
+
+    <button class="btn-rezillik" onclick="rezilligeGec()">
+      Rezilliğe Geç 🚀
+    </button>
+  </div>
+
+  <!-- Ekranı Kaplayan Fotoğraf Alanı -->
+  <div class="fullscreen-image-container" id="fotoKutusu">
+    <img src="sametkun.jpg" alt="Samet">
+  </div>
+
+  <!-- Gizli Ses (Butona Basılınca Çalacak) -->
+  <audio id="gizliSes" src="ahoh.mp4" style="display: none;"></audio>
+
+  <script>
+    function rezilligeGec() {
+      // 1. İlk çalınan sesi durdur
+      const ilkSes = document.getElementById('ilkSes');
+      ilkSes.pause();
+
+      // 2. Ana kartı gizle
+      document.getElementById('girisKarti').style.display = 'none';
+
+      // 3. Ekranı kaplayan fotoğrafı göster
+      document.getElementById('fotoKutusu').style.display = 'flex';
+
+      // 4. Arka plandaki gizli sesi çal
+      const gizliSes = document.getElementById('gizliSes');
+      gizliSes.currentTime = 0;
+      gizliSes.play();
+    }
+  </script>
+
+</body>
+</html>
